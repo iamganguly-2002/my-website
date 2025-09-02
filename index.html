@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indranil Ganguly | Data Scientist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            transition: var(--transition);
+        }
+        
+        a:hover {
+            color: var(--accent-color);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 5px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Header */
+        header {
+            background: var(--primary-color);
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .burger {
+            display: none;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .social-links {
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .about-image img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 5px solid var(--secondary-color);
+        }
+        
+        .img-placeholder {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            border: 5px solid var(--secondary-color);
+        }
+        
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .project-content {
+            padding: 20px;
+        }
+        
+        .project-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .project-keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .keyword {
+            background: var(--light-color);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .skill-category {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-list {
+            list-style: none;
+        }
+        
+        .skill-list li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .skill-list li:before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+        }
+        
+        /* Education Section */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 40px auto;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: var(--secondary-color);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+            width: 50%;
+            padding: 20px 40px;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* Experience Section */
+        .experience-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .burger {
+                display: block;
+            }
+            
+            .about-content,
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .timeline:before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 50px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-image img,
+            .img-placeholder {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Indranil Ganguly</div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="burger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Indranil Ganguly</h1>
+                <p>M.Sc. in Big Data Analytics | Data Scientist | AI Enthusiast</p>
+                <p>Passionate about leveraging data to solve complex problems and create innovative solutions</p>
+                <div class="social-links">
+                    <a href="mailto:indranilganguly54@gmail.com"><i class="fas fa-envelope"></i></a>
+                    <a href="https://linkedin.com/in/indranil-ganguly-8592472a6" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/iamganguly-2002" target="_blank"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I am a passionate data scientist currently pursuing my M.Sc. in Big Data Analytics at Ramakrishna Mission Vivekananda Educational and Research Institute. With a strong foundation in mathematics and programming, I specialize in machine learning, deep learning, and natural language processing.</p>
+                    <p>My academic journey has equipped me with a diverse skill set that includes Python programming, data analysis, statistical modeling, and various machine learning frameworks. I enjoy working on challenging projects that allow me to apply my knowledge and learn new technologies.</p>
+                    <p>When I'm not coding or analyzing data, I enjoy traveling and photography, which help me maintain a creative perspective in my technical work.</p>
+                </div>
+                <div class="about-image">
+                    <div class="img-placeholder" id="imagePlaceholder">
+                        <p>Loading image...</p>
+                    </div>
+                    <img id="profileImage" style="display: none;" alt="Indranil Ganguly">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" style="background-color: #f5f5f5;">
+        <div class="container">
+            <h2>Academic Projects</h2>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3 class="project-title">Medibot – AI-Powered Medical Chatbot with RAG</h3>
+                        <p>An intelligent medical chatbot that uses Retrieval-Augmented Generation to provide accurate medical information.</p>
+                        <div class="project-keywords">
+                            <span class="keyword">RAG</span>
+                            <span class="keyword">FAISS</span>
+                            <span class="keyword">Mistral LLM</span>
+                            <span class="keyword">Streamlit</span>
+                            <span class="keyword">API Integration</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3 class="project-title">Comparative Sentiment Analysis on IMDB Reviews</h3>
+                        <p>Comparative analysis of LSTM, CNN, and BERT models for sentiment classification on IMDB movie reviews.</p>
+                        <div class="project-keywords">
+                            <span class="keyword">NLP</span>
+                            <span class="keyword">LSTM</span>
+                            <span class="keyword">CNN</span>
+                            <span class="keyword">BERT</span>
+                            <span class="keyword">Sentiment Analysis</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3 class="project-title">CAPM and Portfolio Optimization</h3>
+                        <p>Financial analysis project implementing Capital Asset Pricing Model and Modern Portfolio Theory for stock optimization.</p>
+                        <div class="project-keywords">
+                            <span class="keyword">CAPM</span>
+                            <span class="keyword">Portfolio Optimization</span>
+                            <span class="keyword">Risk Analysis</span>
+                            <span class="keyword">Correlation Matrix</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3 class="project-title">Classification Algorithms on Organ-CMNIST</h3>
+                        <p>Comparative study of various classification algorithms on medical image data (Organ-CMNIST dataset).</p>
+                        <div class="project-keywords">
+                            <span class="keyword">SVM</span>
+                            <span class="keyword">Decision Tree</span>
+                            <span class="keyword">Random Forest</span>
+                            <span class="keyword">Ensemble Learning</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3 class="project-title">Regression Analysis on Diabetes Dataset</h3>
+                        <p>Comprehensive regression analysis applying various techniques to predict diabetes progression.</p>
+                        <div class="project-keywords">
+                            <span class="keyword">Linear Regression</span>
+                            <span class="keyword">Ridge/Lasso</span>
+                            <span class="keyword">Gradient Descent</span>
+                            <span class="keyword">SVD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2>Technical Skills</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <ul class="skill-list">
+                        <li>Python</li>
+                        <li>Java</li>
+                        <li>C/C++</li>
+                        <li>R</li>
+                        <li>SQL</li>
+                        <li>HTML/CSS/JavaScript</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Frameworks & Libraries</h3>
+                    <ul class="skill-list">
+                        <li>PyTorch</li>
+                        <li>Hadoop</li>
+                        <li>NumPy</li>
+                        <li>Pandas</li>
+                        <li>Matplotlib</li>
+                        <li>Scikit-learn</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Tools & Technologies</h3>
+                    <ul class="skill-list">
+                        <li>Git/GitHub</li>
+                        <li>Power BI</li>
+                        <li>MS Office</li>
+                        <li>Linux/Ubuntu</li>
+                        <li>Windows</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" style="background-color: #f5f5f5;">
+        <div class="container">
+            <h2>Education</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024 - Present</div>
+                        <h3>M.Sc. in Big Data Analytics</h3>
+                        <p>Ramakrishna Mission Vivekananda Educational and Research Institute, Howrah</p>
+                        <p>CGPA: 5.50 (Semester 1)</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2020 - 2023</div>
+                        <h3>B.Sc. (Hons) in Mathematics</h3>
+                        <p>Uttarpara Raja Peary Mohan College</p>
+                        <p>CGPA: 7.972</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2018 - 2020</div>
+                        <h3>High Secondary Education (10+2)</h3>
+                        <p>Uttarpara Amarendra Vidyapith (H.S)</p>
+                        <p>Score: 91.25%</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2013 - 2018</div>
+                        <h3>Secondary Education (10)</h3>
+                        <p>Mahesh Sri Ramkrishna Mission Ashram (H.S)</p>
+                        <p>Score: 89.25%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2>Experience</h2>
+            <div class="experience-item">
+                <h3>Subject Matter Expert</h3>
+                <p><strong>Chegg</strong> | Current</p>
+                <p>Providing expert solutions and guidance in data science and programming subjects.</p>
+            </div>
+            
+            <div class="experience-item">
+                <h3>Programming Instructor</h3>
+                <p><strong>Mahesh Sri Ramkishna Mission Vidyalaya</strong> | Past</p>
+                <p>Taught C and Python programming to students, developing curriculum and practical exercises.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background-color: #f5f5f5;">
+        <div class="container">
+            <h2>Contact Me</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <p>Feel free to reach out to me for collaboration or any questions.</p>
+                    <p><i class="fas fa-envelope"></i> indranilganguly54@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> 8902071300</p>
+                    <p><i class="fab fa-linkedin"></i> linkedin.com/in/indranil-ganguly-8592472a6</p>
+                    <p><i class="fab fa-github"></i> github.com/iamganguly-2002</p>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Indranil Ganguly. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple form submission handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            this.reset();
+        });
+        
+        // Mobile menu toggle
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('.nav-links');
+        
+        burger.addEventListener('click', () => {
+            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+        });
+        
+        // Fetch GitHub profile image
+        document.addEventListener('DOMContentLoaded', function() {
+            const githubUsername = 'iamganguly-2002'; // Replace with your GitHub username
+            const imgElement = document.getElementById('profileImage');
+            const placeholder = document.getElementById('imagePlaceholder');
+            
+            fetch(`https://api.github.com/users/${githubUsername}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.avatar_url) {
+                        imgElement.src = data.avatar_url;
+                        imgElement.style.display = 'block';
+                        placeholder.style.display = 'none';
+                    } else {
+                        placeholder.innerHTML = '<p>Image not found</p>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching GitHub profile:', error);
+                    placeholder.innerHTML = '<p>Error loading image</p>';
+                });
+        });
+    </script>
+</body>
+</html>
